@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0756a5">
+<title>RDO Fácil - Manutenção Elétrica</title>
+<meta name="description" content="Relatório Diário de Atividades - Turma E085 Iluminação e Tomada">
+<style>
+:root{--blue:#0756a5;--blue2:#eaf2fb;--green:#198754;--red:#c0392b;--gray:#667085;--line:#d8dee8;--bg:#f2f5f9}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--bg);color:#202938;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.container{max-width:900px;margin:0 auto;background:#fff;padding:clamp(14px,3vw,28px);border-radius:14px;box-shadow:0 4px 20px #172b4d14}
+header{text-align:center;border-bottom:2px solid var(--blue);padding:4px 0 16px;margin-bottom:20px}
+header h1{color:var(--blue);font-size:clamp(24px,5vw,32px);margin:0}
+header p{color:var(--gray);margin:4px 0 0}
+.section-title{background:var(--blue2);border-left:4px solid var(--blue);padding:9px 12px;margin:22px 0 14px;font-weight:750;border-radius:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-group{min-width:0;margin-bottom:14px}
+label{display:block;font-weight:700;font-size:.93rem;margin-bottom:6px}
+input[type=text],input[type=date],textarea{display:block;width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:#202938}
+textarea{resize:vertical;min-height:76px}
+input:focus,textarea:focus{outline:2px solid #9cc6f3;border-color:var(--blue)}
+.fixed-turma{padding:12px;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;font-weight:800;color:#173e69;min-height:47px}
+.photo-block{min-width:0}
+.file-input{width:100%;padding:10px;border:1px dashed #aab6c5;border-radius:8px;background:#fafcff}
+.photo-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.photo-item{position:relative;aspect-ratio:4/3;min-width:0;overflow:hidden;border-radius:9px;background:#eef2f6}
+.photo-item img{width:100%;height:100%;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#f7f9fc;cursor:zoom-in}
+.photo-item button{position:absolute;right:4px;top:4px;border:0;border-radius:50%;background:#b42318;color:white;width:28px;height:28px;font-size:17px}
+.dynamic-list-item{display:flex;gap:8px;margin:0 0 9px;align-items:stretch}
+.dynamic-list-item input,.dynamic-list-item textarea{flex:1;min-width:0;margin:0}.dynamic-list-item textarea{min-height:104px;resize:vertical;line-height:1.5}
+.btn{border:0;border-radius:8px;padding:12px 15px;font:700 15px/1.2 inherit;cursor:pointer;min-height:44px}
+.btn:active{transform:scale(.99)}
+.btn-add{background:var(--blue);color:white;margin:2px 0 8px}
+.btn-remove{background:#fde8e7;color:#a51f17;min-width:44px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.btn-primary{background:var(--green);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-dark{background:#344054;color:#fff}
+.btn-light{background:#e9edf3;color:#27364b}
+.btn-wide{grid-column:1/-1}
+.help{font-size:.85rem;color:var(--gray);margin:6px 0 0}
+.status{margin-top:12px;padding:10px;border-radius:8px;background:#eef8f1;color:#17663a;display:none}
+@media(max-width:620px){body{padding:0}.container{border-radius:0;padding:16px 13px;min-height:100vh}.grid{grid-template-columns:1fr;gap:0}.actions{grid-template-columns:1fr}.btn-wide{grid-column:auto}.photo-container{grid-template-columns:1fr;gap:14px}.photo-item{aspect-ratio:4/3;max-height:340px}}
+.lightbox{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:16px}.lightbox.open{display:flex}.lightbox img{max-width:100%;max-height:88vh;object-fit:contain}.lightbox button{position:absolute;top:18px;right:18px;background:#fff;color:#111;border:0;border-radius:50%;width:42px;height:42px;font-size:26px;cursor:pointer}
+@media print{.lightbox{display:none!important}body{background:#fff;padding:0}.container{box-shadow:none;border-radius:0;max-width:none;padding:0}.no-print,.file-input,.btn-remove,.btn-add{display:none!important}.section-title{break-after:avoid}.photo-item{break-inside:avoid}.photo-container{grid-template-columns:repeat(4,1fr)}input,textarea{border:0!important;padding:2px!important}.fixed-turma{border:0;padding:2px;background:white}.form-group{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="container" id="relatorio">
+<header>
+<h1>RDO FÁCIL</h1>
+<p>Relatório Diário de Atividades - Manutenção Elétrica</p>
+</header>
+
+<form id="rdoForm" onsubmit="return false">
+<div class="section-title">Identificação</div>
+<div class="grid">
+<div class="form-group"><label for="data">Data</label><input type="date" id="data"></div>
+<div class="form-group"><label>Turma</label><div class="fixed-turma">📍 E085 – ILUMINAÇÃO E TOMADA</div></div>
+</div>
+<div class="grid">
+<div class="form-group"><label for="om">OM</label><input id="om" type="text" placeholder="Ordem de Manutenção"></div>
+<div class="form-group"><label for="local">Local</label><input id="local" type="text" placeholder="Local da atividade"></div>
+</div>
+<div class="form-group"><label for="tag">TAG</label><input id="tag" type="text" placeholder="Identificação do equipamento"></div>
+
+<div class="section-title">Registro fotográfico</div>
+<div class="grid">
+<div class="photo-block">
+<label for="fotosAntes">Fotos ANTES</label>
+<input class="file-input" id="fotosAntes" type="file" accept="image/*" capture="environment" multiple>
+<div class="photo-container" id="containerAntes"></div>
+</div>
+<div class="photo-block">
+<label for="fotosDepois">Fotos DEPOIS</label>
+<input class="file-input" id="fotosDepois" type="file" accept="image/*" capture="environment" multiple>
+<div class="photo-container" id="containerDepois"></div>
+</div>
+</div>
+<p class="help">Você pode selecionar mais de uma foto. No celular, escolha a câmera ou a galeria quando essa opção aparecer.</p>
+
+<div class="section-title">Serviços realizados</div>
+<div id="listaServicos"></div>
+<button type="button" class="btn btn-add no-print" id="addServico">+ Adicionar atividade</button>
+
+<div class="form-group"><label for="observacoes">Observações</label><textarea id="observacoes" placeholder="Detalhes adicionais..."></textarea></div>
+<div class="grid">
+<div class="form-group"><label for="cincoS">5S</label><textarea id="cincoS" placeholder="Registro de 5S..."></textarea></div>
+<div class="form-group"><label for="pendencias">Pendências</label><textarea id="pendencias" placeholder="O que ficou pendente?"></textarea></div>
+</div>
+
+<div class="section-title">Executantes</div>
+<div id="listaExecutantes"></div>
+<button type="button" class="btn btn-add no-print" id="addExecutante">+ Adicionar executante</button>
+
+<div class="actions no-print">
+<button type="button" class="btn btn-dark" id="salvarRascunho">Salvar rascunho</button>
+<button type="button" class="btn btn-light" id="limpar">Limpar formulário</button>
+<button type="button" class="btn btn-primary" id="gerarPdf">Salvar em PDF</button>
+<button type="button" class="btn btn-blue" id="gerarImagem">Salvar como imagem</button>
+<button type="button" class="btn btn-blue btn-wide" id="compartilhar">Compartilhar / WhatsApp</button>
+</div>
+<div class="status" id="status" role="status"></div>
+<p class="help no-print">O rascunho fica salvo neste navegador e neste aparelho. Para a equipe usar, publique esta página em um endereço compartilhável; cada pessoa terá seus próprios rascunhos.</p>
+</form>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button type="button" id="fecharLightbox" aria-label="Fechar">×</button><img id="fotoAmpliada" alt="Foto ampliada"></div>
+
+<!-- Bibliotecas usadas para gerar PDF e imagem. É necessária conexão com a internet para carregá-las. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const fotos = {antes:[], depois:[]};
+const TURMA = "E085 – ILUMINAÇÃO E TOMADA";
+
+function aviso(msg){
+  const el=$("status"); el.textContent=msg; el.style.display="block";
+  clearTimeout(aviso.timer); aviso.timer=setTimeout(()=>el.style.display="none",5000);
+}
+function criarLinha(containerId, classe, placeholder, valor=""){
+  const linha=document.createElement("div"); linha.className="dynamic-list-item";
+  const campo=document.createElement(classe==="servico-input"?"textarea":"input"); if(campo.tagName==="INPUT")campo.type="text"; campo.className=classe; campo.placeholder=placeholder; campo.value=valor; if(campo.tagName==="TEXTAREA"){campo.rows=4;campo.setAttribute("aria-label","Descrição do serviço realizado");}
+  const remover=document.createElement("button"); remover.type="button"; remover.className="btn btn-remove no-print"; remover.textContent="×"; remover.setAttribute("aria-label","Remover linha");
+  remover.addEventListener("click",()=>linha.remove());
+  linha.append(campo,remover); $(containerId).appendChild(linha);
+}
+$("addServico").addEventListener("click",()=>criarLinha("listaServicos","servico-input","Descreva a atividade..."));
+$("addExecutante").addEventListener("click",()=>criarLinha("listaExecutantes","executante-input","Nome do colaborador"));
+
+document.addEventListener("input",e=>{
+ if(e.target.matches(".servico-input")){
+  e.target.style.height="auto";
+  e.target.style.height=Math.max(104,e.target.scrollHeight)+"px";
+ }
+});
+function abrirFoto(src){ $("fotoAmpliada").src=src; $("lightbox").classList.add("open"); }
+function fecharFoto(){ $("lightbox").classList.remove("open"); $("fotoAmpliada").src=""; }
+$("fecharLightbox").addEventListener("click",fecharFoto);
+$("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")fecharFoto();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharFoto();});
+
+function desenharFoto(dataUrl,tipo){
+  const div=document.createElement("div"); div.className="photo-item";
+  const img=document.createElement("img"); img.src=dataUrl; img.alt="Foto "+tipo; img.addEventListener("click",()=>abrirFoto(dataUrl));
+  const btn=document.createElement("button"); btn.type="button"; btn.className="no-print"; btn.textContent="×"; btn.setAttribute("aria-label","Remover foto");
+  btn.addEventListener("click",()=>{const i=fotos[tipo].indexOf(dataUrl);if(i>=0)fotos[tipo].splice(i,1);div.remove();});
+  div.append(img,btn); $("container"+(tipo==="antes"?"Antes":"Depois")).appendChild(div);
+}
+async function comprimirImagem(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=reject;
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=reject;
+      img.onload=()=>{
+        const max=1600, scale=Math.min(1,max/Math.max(img.width,img.height));
+        const canvas=document.createElement("canvas"); canvas.width=Math.round(img.width*scale); canvas.height=Math.round(img.height*scale);
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",0.78));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function adicionarArquivos(input,tipo){
+  const arquivos=Array.from(input.files||[]);
+  for(const file of arquivos){
+    if(!file.type.startsWith("image/"))continue;
+    try{const data=await comprimirImagem(file);fotos[tipo].push(data);desenharFoto(data,tipo);}
+    catch(e){aviso("Não foi possível abrir uma das imagens.");}
+  }
+  input.value="";
+}
+$("fotosAntes").addEventListener("change",e=>adicionarArquivos(e.target,"antes"));
+$("fotosDepois").addEventListener("change",e=>adicionarArquivos(e.target,"depois"));
+
+function coletar(){
+ return {
+  data:$("data").value,om:$("om").value,local:$("local").value,tag:$("tag").value,
+  observacoes:$("observacoes").value,cincoS:$("cincoS").value,pendencias:$("pendencias").value,
+  servicos:Array.from(document.querySelectorAll(".servico-input")).map(x=>x.value),
+  executantes:Array.from(document.querySelectorAll(".executante-input")).map(x=>x.value),
+  fotosAntes:fotos.antes,fotosDepois:fotos.depois
+ };
+}
+function preencher(d){
+ ["data","om","local","tag","observacoes","cincoS","pendencias"].forEach(id=>$(id).value=d[id]||"");
+ $("listaServicos").innerHTML="";(d.servicos?.length?d.servicos:[""]).forEach(v=>criarLinha("listaServicos","servico-input","Descreva a atividade...",v));
+ $("listaExecutantes").innerHTML="";(d.executantes?.length?d.executantes:[""]).forEach(v=>criarLinha("listaExecutantes","executante-input","Nome do colaborador",v));
+ fotos.antes=[];fotos.depois=[];$("containerAntes").innerHTML="";$("containerDepois").innerHTML="";
+ (d.fotosAntes||[]).forEach(v=>{fotos.antes.push(v);desenharFoto(v,"antes")});
+ (d.fotosDepois||[]).forEach(v=>{fotos.depois.push(v);desenharFoto(v,"depois")});
+}
+function salvar(){
+ try{localStorage.setItem("rdoFacil_draft_v2",JSON.stringify(coletar()));aviso("Rascunho salvo neste aparelho.");}
+ catch(e){aviso("Não foi possível salvar. Há muitas fotos ou pouco espaço disponível. Gere o PDF antes de fechar.");}
+}
+$("salvarRascunho").addEventListener("click",salvar);
+
+function dataBR(v){if(!v)return "";const [a,m,d]=v.split("-");return `${d}/${m}/${a}`;}
+function valor(id){return $(id).value.trim()||"—";}
+function textoRelatorio(){
+ const d=coletar();
+ return `RDO - MANUTENÇÃO ELÉTRICA\nData: ${dataBR(d.data)}\nTurma: ${TURMA}\nOM: ${d.om||"—"}\nLocal: ${d.local||"—"}\nTAG: ${d.tag||"—"}\n\nSERVIÇOS REALIZADOS:\n${d.servicos.filter(Boolean).map((x,i)=>`${i+1}. ${x}`).join("\n")||"—"}\n\nOBSERVAÇÕES:\n${d.observacoes||"—"}\n\n5S:\n${d.cincoS||"—"}\n\nPENDÊNCIAS:\n${d.pendencias||"—"}\n\nEXECUTANTES:\n${d.executantes.filter(Boolean).join(", ")||"—"}`;
+}
+async function montarCanvas(){
+ if(!window.html2canvas)throw new Error("Biblioteca de imagem não carregou. Verifique a conexão com a internet.");
+ const area=$("relatorio");
+ return await html2canvas(area,{scale:1.5,useCORS:true,backgroundColor:"#ffffff",logging:false,windowWidth:Math.max(document.documentElement.clientWidth,area.scrollWidth)});
+}
+async function pdfBlob(){
+ if(!window.jspdf?.jsPDF)throw new Error("Biblioteca de PDF não carregou. Verifique a conexão com a internet.");
+ const canvas=await montarCanvas();const {jsPDF}=window.jspdf;
+ const pdf=new jsPDF({orientation:"p",unit:"mm",format:"a4"});
+ const pageW=210,pageH=297,margin=8;
+ const imgW=pageW-margin*2,usableH=pageH-margin*2;
+ const pxPerMm=canvas.width/imgW;
+ const slicePx=Math.max(1,Math.floor(usableH*pxPerMm));
+ let sourceY=0,page=0;
+ while(sourceY<canvas.height){
+   const h=Math.min(slicePx,canvas.height-sourceY);
+   const slice=document.createElement("canvas");
+   slice.width=canvas.width;slice.height=h;
+   slice.getContext("2d").drawImage(canvas,0,sourceY,canvas.width,h,0,0,canvas.width,h);
+   const img=slice.toDataURL("image/jpeg",0.9);
+   if(page>0)pdf.addPage();
+   const imgH=h/pxPerMm;
+   pdf.addImage(img,"JPEG",margin,margin,imgW,imgH,undefined,"FAST");
+   sourceY+=h;page++;
+ }
+ return pdf.output("blob");
+}
+function nomeArquivo(ext){return "RDO_E085_"+($("data").value||"sem-data")+"."+ext;}
+$("gerarPdf").addEventListener("click",async()=>{
+ try{aviso("Preparando PDF...");const blob=await pdfBlob();const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=nomeArquivo("pdf");a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);aviso("PDF gerado. Confira a pasta de downloads/arquivos.");}
+ catch(e){aviso(e.message||"Erro ao gerar PDF.");}
+});
+$("gerarImagem").addEventListener("click",async()=>{
+ try{aviso("Preparando imagem...");const canvas=await montarCanvas();const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));if(!blob)throw new Error("Não foi possível criar a imagem.");const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=nomeArquivo("png");a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);aviso("Imagem gerada. Em relatórios compridos, a imagem pode ficar alta.");}
+ catch(e){aviso(e.message||"Erro ao gerar imagem.");}
+});
+$("compartilhar").addEventListener("click",async()=>{
+ try{
+  const blob=await pdfBlob();const file=new File([blob],nomeArquivo("pdf"),{type:"application/pdf"});
+  if(navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))){
+    await navigator.share({title:"RDO - Turma E085",text:"Relatório Diário de Atividades - E085 Iluminação e Tomada",files:[file]});
+    aviso("Compartilhamento aberto.");
+  }else{
+    const mensagem=encodeURIComponent(textoRelatorio()+"\n\nO PDF deve ser anexado separadamente.");
+    window.open("https://wa.me/?text="+mensagem,"_blank");
+    aviso("WhatsApp aberto com o texto. Anexe o PDF salvo no aparelho.");
+  }
+ }catch(e){if(e.name!=="AbortError")aviso(e.message||"Não foi possível compartilhar. Salve o PDF e anexe manualmente no WhatsApp.");}
+});
+$("limpar").addEventListener("click",()=>{
+ if(!confirm("Deseja apagar os campos e as fotos deste RDO?"))return;
+ $("rdoForm").reset();$("listaServicos").innerHTML="";$("listaExecutantes").innerHTML="";
+ $("containerAntes").innerHTML="";$("containerDepois").innerHTML="";
+ fotos.antes=[];fotos.depois=[];criarLinha("listaServicos","servico-input","Descreva a atividade...");criarLinha("listaExecutantes","executante-input","Nome do colaborador");
+ localStorage.removeItem("rdoFacil_draft_v2");aviso("Formulário limpo.");
+});
+(function iniciar(){
+ criarLinha("listaServicos","servico-input","Descreva a atividade...");
+ criarLinha("listaExecutantes","executante-input","Nome do colaborador");
+ try{const salvo=localStorage.getItem("rdoFacil_draft_v2");if(salvo)preencher(JSON.parse(salvo));}catch(e){aviso("O rascunho anterior não pôde ser carregado.");}
+})();
+</script>
+</body>
+</html>
